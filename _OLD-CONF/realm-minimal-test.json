@@ -1,0 +1,92 @@
+{
+  "id": "48c9cc74-a5de-4b73-b40c-dfa31c75d34e",
+  "realm": "myrealm",
+  "displayName": "My Local Realm",
+  "enabled": true,
+  "clients": [
+    {
+      "clientId": "myclient",
+      "name": "My OAuth Client",
+      "enabled": true,
+      "clientAuthenticatorType": "client-secret",
+      "secret": "myclient-secret-key-12345",
+      "redirectUris": [
+        "http://localhost:8081/*",
+        "http://localhost:3000/*"
+      ],
+      "webOrigins": [
+        "http://localhost:8081",
+        "http://localhost:3000"
+      ],
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "publicClient": false,
+      "frontchannelLogout": false,
+      "protocol": "openid-connect",
+      "fullScopeAllowed": true,
+      "protocolMappers": [
+        {
+          "id": "09cd5597-9d81-4de1-94d0-a6a272f12178",
+          "name": "Add CustomId Claim",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "customId",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "claim.name": "customId",
+            "jsonType.label": "String"
+          }
+        }
+      ],
+      "defaultClientScopes": [],
+      "optionalClientScopes": []
+    }
+  ],
+  "users": [
+    {
+      "id": "user1-id",
+      "username": "testuser",
+      "enabled": true,
+      "firstName": "Test",
+      "lastName": "User",
+      "email": "test@example.com",
+      "emailVerified": true,
+      "attributes": {
+        "customId": ["CUSTOM123"]
+      },
+      "credentials": [
+        {
+          "type": "password",
+          "value": "password123",
+          "temporary": false
+        }
+      ]
+    }
+  ],
+  "roles": {
+    "realm": [
+      {
+        "id": "455a3225-a445-4364-9d10-3164aedeeb04",
+        "name": "default-roles-myrealm",
+        "description": "${role_default-roles}",
+        "composite": true,
+        "clientRole": false,
+        "containerId": "48c9cc74-a5de-4b73-b40c-dfa31c75d34e"
+      }
+    ]
+  },
+  "defaultRole": {
+    "id": "455a3225-a445-4364-9d10-3164aedeeb04",
+    "name": "default-roles-myrealm",
+    "description": "${role_default-roles}",
+    "composite": true,
+    "clientRole": false,
+    "containerId": "48c9cc74-a5de-4b73-b40c-dfa31c75d34e"
+  }
+}
