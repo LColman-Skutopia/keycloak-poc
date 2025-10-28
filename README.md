@@ -14,10 +14,10 @@ This project demonstrates how to:
 
 ## Prerequisites
 
-- Docker and Docker Compose
-- Make
-- curl (for testing)
+- curl (for hitting the keycloak admin API)
 - jq (for JSON processing in test scripts)
+- Docker and Docker Compose
+- Make (only if you want to use the Make targets)
 
 ## Quick Start
 
@@ -59,9 +59,7 @@ make test
 - `docker-compose.yml` - Service orchestration
 - `setup-keycloak.sh` - Automated Keycloak configuration script
 - `test-*.sh` - Test scripts for validation
-- `cmd/` - Helper scripts for Keycloak API operations
-- `_OLD-CONF/` - Configuration file archives
-- `_OLD-SH/` - Legacy script archives
+- `cmd/` - Reusable shellscript functions for Keycloak API operations
 
 ## Custom Claims Configuration
 
